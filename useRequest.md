@@ -175,3 +175,49 @@ TButton(text = "changeName") {
 
 `mutate` 函数的签名是：`fun mutate(mutateFn: (TData?) -> TData)`
 
+### 取消响应
+
+`useRequest` 提供了 `cancel` 函数，用于**忽略**当前异步请求返回的数据和错误
+
+**注意：调用 `cancel` 函数并不会立即停止 协程job 的执行**（这涉及协程的取消机制）
+
+同时 `useRequest` 会在以下时机自动忽略响应：
+
+- 组件卸载时，正在进行的 promise
+- 竞态取消，当上一次 promise 还没返回时，又发起了下一次 promise，则会忽略上一次 promise 的响应
+
+## Loading Delay
+
+通过设置 `options.loadingDelay` ，可以延迟 `loading` 变成 `true` 的时间，有效防止闪烁。
+
+这在一些快速反回结果的场景将会很有用，简单来说，只要接口响应时间小于你设置的 `loadingDelay` ，`loading` 状态将会保持 `fasle`。
+
+```kotlin
+val (userInfo, loading, _, request) = useRequest(
+    requestFn = { NetApi.userInfo(it[0] as String) },
+    optionsOf {
+        defaultParams = arrayOf("junerver")
+        loadingDelay = 1.seconds
+    }
+)
+```
+
+## 轮询
+
+通过设置 `options.pollingInterval`，进入轮询模式，`useRequest` 会定时触发 service 执行。
+
+```kotlin
+val (userInfo, loading) = useRequest(
+    requestFn = { NetApi.userInfo(it[0] as String) },
+    optionsOf {
+        defaultParams = arrayOf("junerver")
+        pollingInterval = 3.seconds
+        pollingWhenHidden = true
+        pollingErrorRetryCount = 5
+    }
+)
+```
+
+- `pollingInterval` 轮询间隔时间
+- `pollingWhenHidden` 后台仍然发起轮询
+- `pollingErrorRetryCount` 轮询最大错误重试次数
