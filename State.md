@@ -1,4 +1,4 @@
-## `useBoolean`
+# `useBoolean`
 
 管理 boolean 状态的 Hook。
 
@@ -15,7 +15,7 @@ val (state, toggle, setValue, setTrue, setFalse) = useBoolean(default = true)
 - `setTrue` 设置状态为 `true`
 - `setFalse` 设置状态为 `false`
 
-## `useToggle`
+# `useToggle`
 
 用于在两个状态值间切换的 Hook。
 
