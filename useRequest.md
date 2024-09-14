@@ -1,4 +1,4 @@
-## 快速上手
+# 快速上手
 
 `useRequest` 是一个功能丰富的异步数据管理的 Hooks，Compose 项目中的网络请求场景使用 `useRequest` 就够了。
 
@@ -13,7 +13,7 @@
 - SWR(stale-while-revalidate)
 - 缓存
 
-### 默认用法
+## 默认用法
 
 ```kotlin
 suspend fun mockRequestArticle(): MockArticle {
@@ -34,7 +34,7 @@ val (data, loading, error) = useRequest(
 
 
 
-## 基础用法
+# 基础用法
 
 `useRequest` 的返回值是一个 七元组，它的类型如下：
 
@@ -54,7 +54,7 @@ Tuple7<TData?, Boolean, Throwable?, ReqFn, MutateFn<TData>, RefreshFn, CancelFn>
 
 `req` 请求函数是一个同步函数，它会使用当前组件的协程作用域，你只需要把他当作同步函数在组件中调用即可。
 
-### 手动触发
+## 手动触发
 
 `useRequest` 的第二个参数是 `optionsOf`，你可以通过这个参数完成各种请求状态管理的配置。
 
@@ -82,8 +82,7 @@ TButton(text = "manual request") { req() }
 `req`函数的签名为：`(Array<Any?>) -> Unit`，你需要手动导入`import xyz.junerver.compose.hooks.invoke`，这样你就可以将它如同普通函数一样使用
 
 
-
-### 默认参数
+## 默认参数
 
 上面我们局的例子的异步请求是没有参数的，但实际场景大部分请求都需要传递参数，我们可以通过 `options.defaultParams` 来为异步请求设置默认参数：
 
@@ -109,7 +108,7 @@ useRequest(
 )
 ```
 
-### 生命周期
+## 生命周期
 
 `useRequest` 提供了以下几个生命周期配置项，供你在异步函数的不同阶段做一些处理。
 
@@ -140,7 +139,7 @@ useRequest(
 )
 ```
 
-### 刷新（重复上一次请求）
+## 刷新（重复上一次请求）
 
 `useRequest` 提供了 `refresh` 方法，使我们可以使用上一次的参数，重新发起请求。
 
@@ -151,8 +150,7 @@ useRequest(
 3. 我们想重新发起上一次的请求，那我们就可以使用 `refresh()` 来代替 `req("junerver")`，这在复杂参数的场景中是非常有用的
 
 
-
-### `mutate` 立即变更数据
+## `mutate` 立即变更数据
 
 `useRequest` 提供了 `mutate`, 支持立即修改 `useRequest` 返回的 `data` 参数。
 
@@ -177,7 +175,7 @@ TButton(text = "changeName") {
 
 `mutate` 函数的签名是：`fun mutate(mutateFn: (TData?) -> TData)`
 
-### 取消响应
+## 取消响应
 
 `useRequest` 提供了 `cancel` 函数，用于**忽略**当前异步请求返回的数据和错误
 
@@ -188,7 +186,7 @@ TButton(text = "changeName") {
 - 组件卸载时，正在进行的 promise
 - 竞态取消，当上一次 promise 还没返回时，又发起了下一次 promise，则会忽略上一次 promise 的响应
 
-## Loading Delay
+# Loading Delay
 
 通过设置 `options.loadingDelay` ，可以延迟 `loading` 变成 `true` 的时间，有效防止闪烁。
 
@@ -204,7 +202,7 @@ val (userInfo, loading, _, request) = useRequest(
 )
 ```
 
-## 轮询
+# 轮询
 
 通过设置 `options.pollingInterval`，进入轮询模式，`useRequest` 会定时触发 service 执行。
 
@@ -224,7 +222,7 @@ val (userInfo, loading) = useRequest(
 - `pollingWhenHidden` 后台仍然发起轮询
 - `pollingErrorRetryCount` 轮询最大错误重试次数
 
-## Ready
+# Ready
 
 通过设置 `options.ready`，可以控制请求是否发出。当其值为 `false` 时，请求永远都不会发出。
 
@@ -258,7 +256,7 @@ val (repoInfo, repoLoading) = useRequest(
 
 `请求2` 在 `请求1` 成功后更新 `ready` 与 `defaultParams`，并自动进行发出请求。
 
-## 依赖刷新
+# 依赖刷新
 
 通过设置 `options.refreshDeps`，在依赖变化时， `useRequest` 会自动调用 `refresh` 方法，实现刷新（重复上一次请求）的效果。
 
@@ -275,7 +273,7 @@ val (userInfo, loading, error) = useRequest(
 
 `options.refreshDeps` 是一个数组，需要通过 `arrayOf` 传递，在一些更新数据场景它将非常好用。
 
-## 防抖 & 节流
+# 防抖 & 节流
 
 通过设置 `options.debounceWait`，进入防抖模式，此时如果频繁触发 `req`，则会以防抖策略进行请求。
 
@@ -305,13 +303,13 @@ val (userInfo, loading, _, request) = useRequest(
 
 
 
-### 同时设置了防抖、节流会怎样？
+## 同时设置了防抖、节流会怎样？
 
 会节流，这两者只会有一个生效，同时配置则节流
 
 
 
-## 缓存 & SWR
+# 缓存 & SWR
 
 如果设置了 `options.cacheKey`，`useRequest` 会将当前请求成功的数据缓存起来。下次组件初始化时，如果有缓存数据，会优先返回缓存数据，然后在背后发送新请求，也就是 SWR 的能力。
 
@@ -319,7 +317,7 @@ val (userInfo, loading, _, request) = useRequest(
 
 你也可以通过 `options.cacheTime` 设置数据缓存时间，超过该时间，我们会清空该条缓存数据。
 
-### SWR
+## SWR
 
 下面的示例，我们设置了 `cacheKey`，在组件第二次加载时，会优先返回缓存的内容，然后在背后重新发起请求。
 
@@ -363,7 +361,7 @@ private fun SWR(useCache: Boolean = false) {
 
 运行可以发现，组件使用`cacheKey`的组件在退回上一页或者切换显示隐藏时都能首先使用缓存数据显示、然后后台发起请求更新，可以优化体验。
 
-### 数据保持新鲜
+## 数据保持新鲜
 
 通过设置 `staleTime`，我们可以指定数据新鲜时间，在这个时间内，不会重新发起请求。
 
@@ -391,14 +389,14 @@ private fun StaleTime(cacheKey: String) {
 
 在设定的 `staleTime` 之内，即使切换隐藏\显示，都不会发出新的请求。直到时间超出，才会在后台发起请求，更新数据。
 
-### 数据共享
+## 数据共享
 
 同一个 `cacheKey` 的内容，在全局是共享的，这会带来以下几个特性：
 
 - 请求共享：相同的 `cacheKey` 同时只会有一个在发起请求，后发起的会共用同一个异步请求的 `Deferred`
 - 数据同步：当某个 `cacheKey` 发起请求时，其它相同 `cacheKey` 的内容均会随之同步
 
-### 删除缓存
+## 删除缓存
 
 ahooks 提供了一个 `clearCache` 方法，可以清除指定 `cacheKey` 的缓存数据。
 
@@ -429,7 +427,7 @@ fun TestStaleTime() {
 }
 ```
 
-### 错误重试
+## 错误重试
 
 通过设置 `options.retryCount`，指定错误重试次数，则 `useRequest` 在失败后会进行重试。
 
