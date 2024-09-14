@@ -1,6 +1,4 @@
-## 破坏性更新
-
-从 hooks 迁移到 kmp 版本的 hooks2 有以下注意事项
+从 hooks 迁移到 kmp 版本的 hooks2 有以下注意事项：
 
 ### 1. `optionsOf` 废弃
 
