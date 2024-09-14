@@ -1,7 +1,8 @@
 Welcome to the ComposeHooks wiki!
 
 使用右侧边栏选择你需要了解的 hook 使用介绍！
+## [迁移到hooks2的说明](https://github.com/junerver/ComposeHooks/wiki/%E8%BF%81%E7%A7%BB%E5%88%B0hooks2-%E7%9A%84%E8%AF%B4%E6%98%8E)
 
-### [State](https://github.com/junerver/ComposeHooks/wiki/State)
+## [State](https://github.com/junerver/ComposeHooks/wiki/State)
 
-### [useRequest](https://github.com/junerver/ComposeHooks/wiki/useRequest)
+## [useRequest](https://github.com/junerver/ComposeHooks/wiki/useRequest)
