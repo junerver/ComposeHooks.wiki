@@ -31,7 +31,7 @@ val (resume, pause, isActive) = useInterval(
 
 
 
-#### 替换
+**替换：**
 
 第一步替换  `debounceOptions`、`throttleOptions`
 
@@ -51,8 +51,8 @@ val (resume, pause, isActive) = useInterval(
 ### 3. 纯 Android 项目
 
 纯Android项目请使用如下依赖：
+
 ```kotlin
 implementation("xyz.junerver.compose:hooks2-android:<latest_release>")
 ```
-
 
