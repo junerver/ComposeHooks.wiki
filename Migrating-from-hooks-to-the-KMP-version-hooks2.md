@@ -105,7 +105,7 @@ Hooks affected by this change:
 - `useUndo`
 - `useNow`
 
-For hooks that return a tuple, you need to modify the code to use state.value to access the state value. For hooks like `useDebounce`, `useThrottle`, `useSelector`, etc., which only return a state, you can simply change `=` to `by`.
+For hooks that return a tuple, you need to modify the code to use `state.value` to access the state value. For hooks like `useDebounce`, `useThrottle`, `useSelector`, etc., which only return a state, you can simply change `=` to `by`.
 
 Example:
 
