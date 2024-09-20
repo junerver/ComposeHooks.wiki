@@ -91,7 +91,7 @@ In short, the hook will no longer return the state value T, but instead return t
 Hooks affected by this change:
 
 - `useGetState`
-- useBoolean`
+- `useBoolean`
 - `useCounter`
 - `useCountdown`
 - `useDebounce`
