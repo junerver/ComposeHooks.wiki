@@ -83,7 +83,7 @@ The reason is simple: in Compose, reading the state triggers recomposition. Comp
 
 In complex pages with a large number of inline components like Column, such recomposition can lead to performance issues.
 
-Thus, in hooks2, the value of the state is no longer returned directly (i.e., reading the value doesn't happen in the hook call). Instead, a read-only state is returned, and the value can be accessed using state.value in the component (lazy reading).
+Thus, in hooks2, the value of the state is no longer returned directly (i.e., reading the value doesn't happen in the hook call). Instead, a read-only state is returned, and the value can be accessed using `state.value` in the component (lazy reading).
 
 In short, the hook will no longer return the state value T, but instead return the state State<T>.
 
