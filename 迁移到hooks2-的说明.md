@@ -29,6 +29,8 @@ val (resume, pause, isActive) = useInterval(
 - `DebounceOptions.optionOf { }`
 - `ThrottleOptions.optionOf { }`
 
+或者使用新的参数：`debounceOptionsOf`、`throttleOptionsOf`，在未来版本将会将实力参数修改为 `internal` 访问
+
 
 
 **替换：**
@@ -134,4 +136,15 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
 #### useRequest
 
 `useRequest` 未进行 `State` 包裹，考虑到网络请求一般都是在当前组件内消费状态，所以即使读取状态值触发组件刷新也不会引起大范围的重组，二来考虑到网络请求状态众多，如果进行状态包裹，易用性会打折扣。
+
+---
+
+### 减少对元组类型的使用
+
+kotlin 官方只有Pair、Triple 这两个元组类型，在过去的项目中使用的是 Arrow-KT 提供的元组类型，基于的都是 `data class` 内置的解构声明
+
+在解构使用中，kt提供的解构能力较弱，可读性也很差，鉴于 kotlin conf 24 承诺未来会提供更好的基于名称解构。
+
+目前，在 hooks2 中已经将返回值由元组类暂时修改为更可读的 `XxxHolder` 类
+
 
