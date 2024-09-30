@@ -111,6 +111,7 @@ private fun TestDeferReads() {
 - `usePrevious`
 - `useUndo`
 - `useNow`
+- `useRequest`
 
 对于返回元组的，你需要修改代码为 `state.value`，来使用状态的值。对于 `useDebounce`、`uesThrottle`、`useSelector` 等只返回状态的，可以简单的通过修改 `=` 为 `by` 
 
@@ -133,9 +134,7 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
     }) { Text(state.value) } //改为 state.value
 }
 ```
-#### useRequest
 
-`useRequest` 未进行 `State` 包裹，考虑到网络请求一般都是在当前组件内消费状态，所以即使读取状态值触发组件刷新也不会引起大范围的重组，二来考虑到网络请求状态众多，如果进行状态包裹，易用性会打折扣。
 
 ---
 
