@@ -106,6 +106,7 @@ Hooks affected by this change:
 - `usePrevious`
 - `useUndo`
 - `useNow`
+- `useRequest`
 
 For hooks that return a tuple, you need to modify the code to use `state.value` to access the state value. For hooks like `useDebounce`, `useThrottle`, `useSelector`, etc., which only return a state, you can simply change `=` to `by`.
 
@@ -129,9 +130,7 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
 }
 ```
 
-#### useRequest
 
-`useRequest` has not been wrapped in a `State`. Since network requests typically consume the state within the current component, reading the state and triggering component refresh won't cause widespread recompositions. Additionally, considering the numerous states involved in network requests, wrapping them in a state would reduce usability.
 
 ### Reduce the use of tuple types
 
