@@ -135,6 +135,9 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
 }
 ```
 
+### 5. `SetValueFn<T>` -> `SetValueFn<SetterEither<T>>`
+
+[SetValueFn改版](https://github.com/junerver/ComposeHooks/wiki/SetValueFn%E6%94%B9%E7%89%88)
 
 ---
 
