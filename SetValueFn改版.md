@@ -85,4 +85,4 @@ private fun Copy() {
 }
 ```
 
-`left` 函数很简单，它将 `(Either<T, (T)->Unit>)->Unit` 转成 `(T)->Unit`
+`left` 函数很简单，它将 `(Either<T, (T)->T>)->Unit` 转成 `(T)->Unit`
