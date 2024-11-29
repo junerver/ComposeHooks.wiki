@@ -12,13 +12,13 @@ TButton(text = "change") {
 ```
 
 
-
 `useState` 还可以用来创建计算状态/派生状态，来代替使用 `derivedStateOf`
 
 ```kotlin
 val canUndo = useState { state.value.past.isNotEmpty() }
 ```
 
+如果你希望使用类似 React 的写法，你应该优先使用 `useGetState`
 ## `useAutoReset`
 
 一个用来定时恢复默认值的 Hook。
@@ -53,7 +53,7 @@ val (state, toggle, setValue, setTrue, setFalse) = useBoolean(default = true)
 
 
 
-## useCountdown
+## `useCountdown`
 
 用来管理倒计时的 Hook。
 
@@ -115,3 +115,44 @@ TButton(text = "toggle") { toggleEither() }
 ```
 
 默认使用左值
+## `useGetState`
+
+`useGetState` 的使用非常接近于 React 中的使用，在 Compose 中，如果你需要使用解构申明来获得接近 React 的开发体验，请务必使用 `useGetState` 而非 `useState`。
+
+使用示例：
+
+```kotlin
+import xyz.junerver.compose.hooks.invoke
+
+val (state, setState) = useGetState(default)
+fun set(num:Int) {
+    setState(num)
+}
+fun add(){
+	setState{ it +1 }
+}
+```
+
+注意请务必手动导入 `import xyz.junerver.compose.hooks.invoke`
+
+现在 `set` 函数的签名从 `SetValueFn<T>`  变更为  `SetValueFn<SetterEither<T>>`，如果你需要将 `set` 函数传递给受控组件，请使用 `left` 函数进行转换
+
+```kotlin
+import xyz.junerver.compose.hooks.left
+
+@Composable
+private fun Copy() {
+    val (state, setState) = useGetState("")
+    val (copy, _) = useClipboard()
+    Column {
+        TextField(
+            value = state.value,
+            onValueChange = setState.left(),
+            label = { Text("Text to copy") }
+        )
+        Button(onClick = { copy(state.value) }) {
+            Text("Copy to clipboard")
+        }
+    }
+}
+```
