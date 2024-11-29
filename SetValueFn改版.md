@@ -75,7 +75,7 @@ private fun Copy() {
     Column {
         TextField(
             value = state.value,
-            onValueChange = setState.left(),
+            onValueChange = setState.left(), // 在解构出的 set 函数上调用 left 函数
             label = { Text("Text to copy") }
         )
         Button(onClick = { copy(state.value) }) {
