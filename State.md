@@ -117,7 +117,7 @@ TButton(text = "toggle") { toggleEither() }
 默认使用左值
 ## `useGetState`
 
-`useGetState` 的使用非常接近于 React 中的使用，在 Compose 中，如果你需要使用解构申明来获得接近 React 的开发体验，请务必使用 `useGetState` 而非 `useState`。
+`useGetState` 的使用非常接近于 React 中的使用，在 Compose 中，如果你需要使用解构声明来获得接近 React 的开发体验，请务必使用 `useGetState` 而非 `useState`。
 
 使用示例：
 
