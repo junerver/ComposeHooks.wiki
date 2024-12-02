@@ -129,13 +129,17 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
     }) { Text(state.value) } // Change to state.value
 }
 ```
+### 5. SetValueFn<T> -> SetValueFn<SetterEither<T>>
+[SetValueFn](https://github.com/junerver/ComposeHooks/wiki/SetValueFn%E6%94%B9%E7%89%88)
 
 
-
-### Reduce the use of tuple types
+### 6. Reduce the use of tuple types
 
 Kotlin only has two official tuple types, Pair and Triple. In the past projects, the tuple types provided by Arrow-KT were used, which were based on the built-in destructuring declaration of `data class`
 
 In the use of destructuring, the destructuring capability provided by kt is weak and the readability is also poor. In view of the promise of kotlin conf 24 to provide better name-based destructuring in the future.
 
 At present, the return value has been temporarily changed from the tuple class to the more readable `XxxHolder` class in hooks2
+
+### 7. Sample
+[sample_mirgrating_to_hooks2](https://github.com/junerver/ComposeHooks/tree/sample_migrating_to_hooks2) 
