@@ -30,13 +30,13 @@ fun set(num:Int) {
     setState(num)
 }
 fun add(){
-	setState{ it +1 }
+    setState{ it +1 }
 }
 ```
 
 这让我们的代码更加灵活！
 
-### 旧代码迁移
+### 旧代码迁移(kt 2.1.0)
 
 除了手动导入函数以外：
 
@@ -86,3 +86,58 @@ private fun Copy() {
 ```
 
 `left` 函数很简单，它将 `(Either<T, (T)->T>)->Unit` 转成 `(T)->Unit`
+
+### 旧代码迁移
+
+如果你仍在使用非2.1.0的kt版本，除了上面的迁移，你还需要将过去的代码修改为使用 Either 容器传参，需要用到`left()`、`right()` 这两个函数。
+
+例如值类型传参需要使用`left()`函数转换：
+
+```kotlin
+@Composable
+private fun Paste() {
+    val (state, setState) = useGetState("") // 需要迁移
+    val (_, paste) = useClipboard()
+    Column {
+        Text("$state")
+        Button(onClick = { setState(paste()) }) {
+            Text("Paste from clipboard")
+        }
+    }
+}
+```
+
+需要修改为：
+```kotlin
+import arrow.core.left
+@Composable
+private fun Paste() {
+    val (state, setState) = useGetState("")
+    val (_, paste) = useClipboard()
+    Column {
+        Text("$state")
+        Button(onClick = { setState(paste().left()) }) { // 使用 `left` 函数将值转换成 Either 容器
+            Text("Paste from clipboard")
+        }
+    }
+}
+```
+
+使用旧值计算出新值的需要使用`right()`函数：
+```kotlin
+val (state, setState, getState) = useGetState(0)
+val async = useAsync {
+    delay(1.seconds)
+    setState(getState()+ 1)
+}
+```
+修改为：
+```kotlin
+import arrow.core.right
+val (state, setState) = useGetState(0)
+val async = useAsync {
+    delay(1.seconds)
+    setState({ it: Int -> it + 1 }.right())
+}
+```
+
