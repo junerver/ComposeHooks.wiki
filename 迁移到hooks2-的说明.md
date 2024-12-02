@@ -141,12 +141,15 @@ Column(modifier = Modifier.randomBackground().size(200.dp, 300.dp)) {
 
 ---
 
-### 减少对元组类型的使用
+### 6.减少对元组类型的使用
 
 kotlin 官方只有Pair、Triple 这两个元组类型，在过去的项目中使用的是 Arrow-KT 提供的元组类型，基于的都是 `data class` 内置的解构声明
 
 在解构使用中，kt提供的解构能力较弱，可读性也很差，鉴于 kotlin conf 24 承诺未来会提供更好的基于名称解构。
 
 目前，在 hooks2 中已经将返回值由元组类暂时修改为更可读的 `XxxHolder` 类
+
+### 7.示例
+请参考[迁移示例](https://github.com/junerver/ComposeHooks/tree/sample_migrating_to_hooks2)
 
 
