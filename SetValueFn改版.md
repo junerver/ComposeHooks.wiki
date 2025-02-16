@@ -29,10 +29,10 @@ import xyz.junerver.compose.hooks.invoke
 
 val (state, setState) = useGetState(default)
 fun set(num:Int) {
-    setState(num)
+    setState(num) // 传递值
 }
 fun add(){
-    setState{ it +1 }
+    setState{ it +1 } // 传递函数
 }
 ```
 
