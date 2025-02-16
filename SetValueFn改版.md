@@ -36,7 +36,7 @@ fun add(){
 
 这让我们的代码更加灵活！
 
-### 旧代码迁移(kt 2.1.0)
+### 获取setValue函数
 
 除了手动导入函数以外：
 
@@ -87,11 +87,10 @@ private fun Copy() {
 
 `left` 函数很简单，它将 `(Either<T, (T)->T>)->Unit` 转成 `(T)->Unit`
 
-### 代码迁移
+### 旧代码迁移(kt 2.1.0)
+只有在 Kotlin 2.1.0 才能自动识别到我们需要的扩展函数重载，如果你仍在使用 2.1.0 之前的 kotlin 版本，除了上面的迁移，你还需要将过去调用 `setValue` 的代码修改为使用 `Either` 容器传参，需要用到`left()`、`right()` 这两个函数。
 
-如果你仍在使用 2.1.0 之前的 kotlin 版本，除了上面的迁移，你还需要将过去的代码修改为使用 `Either` 容器传参，需要用到`left()`、`right()` 这两个函数。
-
-例如值类型传参需要使用`left()`函数转换：
+例如**值类型**传参，需要使用`left()`函数转换：
 
 ```kotlin
 @Composable
@@ -123,7 +122,7 @@ private fun Paste() {
 }
 ```
 
-使用旧值计算出新值的需要使用`right()`函数：
+使用旧值计算出新值的**函数类型**传参，需要使用`right()`函数：
 ```kotlin
 val (state, setState, getState) = useGetState(0)
 val async = useAsync {
