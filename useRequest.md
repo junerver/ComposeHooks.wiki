@@ -47,6 +47,9 @@ TButton(text = "request with error params") {
 ```
 只需要将 `requestFn` 闭包的参数使用元素声明其类型，用 `tuple` 函数替换原来的 `arrayOf` 函数可以迁移到参数类型安全版本，依旧支持 `ReqFn` 不传递参数时使用默认参数。
 
+### 无参数异步函数
+
+很多时候我们的 `requestFn` 是一个**无参数的异步挂起函数**，这种场景下如果使用**自动请求**，必须要显式配置 `defaultParams = None`
 
 ## 快速上手
 
