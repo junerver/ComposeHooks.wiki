@@ -1,3 +1,52 @@
+## 迁移至参数类型安全版本（25.7.21）
+
+过去 `useRequest` 的函数抽象为：
+```kotlin
+typealias TParams = Array<Any?>
+internal typealias NormalFunction<TParams, TData> = (TParams) -> TData
+```
+
+现在修改为：
+
+```kotlin
+internal typealias NormalFunction<TParams, TData> = (TParams) -> TData
+```
+迁移时注意一下事项
+
+### 保守迁移
+```kotlin
+val (userInfoState, loadingState, _, request, _, _, cancel) = useRequest<ArrayParams, UserInfo>(
+    requestFn = { NetApi.userInfo(it[0] as String) },
+    optionsOf = {
+        manual = true
+        defaultParams = arrayOf("junerver")
+    },
+}
+```
+追加泛型声明 `ArrayParams`，即可继续使用过去的写法，但是需要注意，当 `manual = false`（默认情况），必须要配置 `defaultParams`
+
+### 使用元组迁移
+
+```kotlin
+val (repoInfoState, loadingState, errorState, request) = useRequest(
+    requestFn = { it: Tuple2<String, String> ->
+        NetApi.repoInfo(it.first, it.second)
+    },
+    optionsOf = {
+        manual = true
+        defaultParams = tuple("junerver", "ComposeHooks") // Automatically request
+    },
+)
+TButton(text = "request with default") {
+    request()
+}
+TButton(text = "request with error params") {
+    request("unknow", "unknow")
+}
+```
+只需要将 `requestFn` 闭包的参数使用元素声明其类型，用 `tuple` 函数替换原来的 `arrayOf` 函数可以迁移到参数类型安全版本，依旧支持 `ReqFn` 不传递参数时使用默认参数。
+
+
 ## 快速上手
 
 `useRequest` 是一个功能丰富的异步数据管理的 Hooks，Compose 项目中的网络请求场景使用 `useRequest` 就够了。
