@@ -23,16 +23,6 @@ useEffect(firstName, lastName) {
     println("Full name: ${firstName.value} ${lastName.value}")
 }
 
-// 清理函数示例
-useEffect(Unit) {
-    val job = startBackgroundTask()
-    // 当效果被取消时清理
-    try {
-        // 效果主体
-    } finally {
-        job.cancel()
-    }
-}
 ```
 
 ## useUpdateEffect
