@@ -36,7 +36,7 @@ val (repoInfoState, loadingState, errorState, request) = useRequest<ArrayParams,
 ```
 追加泛型声明 `ArrayParams`，即可继续使用过去的写法，但是需要注意，当 `manual = false`（默认情况），**必须**要配置 `defaultParams`，即使请求函数不依赖外部参数，也需要填写 `defaultParams = emptyArray()`
 
-### 使用元组迁移
+### *使用元组迁移
 
 ```kotlin
 val (repoInfoState, loadingState, errorState, request) = useRequest(
