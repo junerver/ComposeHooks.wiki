@@ -3,7 +3,7 @@
 过去 `useRequest` 的函数抽象为：
 ```kotlin
 typealias TParams = Array<Any?>
-internal typealias NormalFunction<TParams, TData> = (TParams) -> TData
+internal typealias NormalFunction<TData> = (TParams) -> TData
 ```
 
 现在修改为：
