@@ -77,7 +77,10 @@ suspend fun mockRequestArticle(): MockArticle {
 val (data, loading, error) = useRequest(
     requestFn = {
         mockRequestArticle()
-    }
+    },
+    optionsOf = {
+        defaultParams = None,
+    },
 )
 ```
 
@@ -93,11 +96,11 @@ val (data, loading, error) = useRequest(
 
 ```kotlin
 @Stable
-data class RequestHolder<TData>(
+data class RequestHolder<TParams, TData>(
     val data: State<TData?>,
     val isLoading: State<Boolean>,
     val error: State<Throwable?>,
-    val request: ReqFn,
+    val request: ReqFn<TParams>,
     val mutate: MutateFn<TData>,
     val refresh: RefreshFn,
     val cancel: CancelFn,
@@ -114,19 +117,19 @@ data class RequestHolder<TData>(
 
 我们使用 kotlin 的解构语法可以轻松的获取他们。
 
-`req` 请求函数是一个同步函数，它会使用当前组件的协程作用域，你只需要把他当作同步函数在组件中调用即可。
+`request` 请求函数是一个同步函数，它会使用当前组件的协程作用域，你只需要把他当作同步函数在组件中调用即可。
 
 ### 手动触发
 
 `useRequest` 的第二个参数是 `optionsOf`，你可以通过这个参数完成各种请求状态管理的配置。
 
-如果设置了 `options.manual = true`，则 `useRequest` 不会默认执行，需要通过 `req` 来触发执行。
+如果设置了 `options.manual = true`，则 `useRequest` 不会默认执行，需要通过 `request` 来触发执行。
 
 ```kotlin
 import xyz.junerver.compose.hooks.invoke
 
 val (data, loading, error, req) = useRequest(
-    requestFn = {
+    requestFn = { it:None-> // 无参数的异步请求要明确声明参数类型为 None
         mockRequestArticle()
     },
     optionsOf = {
@@ -141,7 +144,7 @@ TButton(text = "manual request") { req() }
 >
 > `optionsOf` 函数已经废弃，请使用 `optionsOf` 参数传递闭包进行配置，你只需要简单的全局替换 `options = optionsOf {` 为 `optionsOf = {`
 
-`req`函数的签名为：`(Array<Any?>) -> Unit`，你需要手动导入`import xyz.junerver.compose.hooks.invoke`，这样你就可以将它如同普通函数一样使用
+`request`函数的签名为：`(TParams) -> Unit`，推荐使用 `TupleN`作为参数容器。这样，你可以手动导入`import xyz.junerver.compose.hooks.invoke`，就可以将它如同普通函数一样使用
 
 
 
@@ -151,14 +154,14 @@ TButton(text = "manual request") { req() }
 
 ```kotlin
 useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it.first) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = tuple("junerver")
     }
 )
 ```
 
-在闭包中我们可以通过 `it[index] `对参数进行类型转换，如果你在 Jvm/Android 平台使用，我提供了一个方便的转换函数 `asSuspendNoopFn`
+在闭包中我们可以通过 `it.indexN ` 来使用对应顺序的函数参数，如果你在 Jvm/Android 平台使用，我提供了一个方便的转换函数 `asSuspendNoopFn`
 
 例如上面的例子，如果你可以写成这样：
 
@@ -166,7 +169,7 @@ useRequest(
 useRequest(
     requestFn = NetApi::userInfo.asSuspendNoopFn(),
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = tuple("junerver")
     }
 )
 ```
@@ -182,9 +185,9 @@ useRequest(
 
 ```kotlin
 useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         onBefore = {
             state += "onBefore: ${it.joinToString("、")}"
         }
@@ -220,9 +223,9 @@ useRequest(
 
 ```kotlin
 val (userInfo, loading, _, _, mutate) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
     }
 )
 
@@ -258,9 +261,9 @@ TButton(text = "changeName") {
 
 ```kotlin
 val (userInfo, loading, _, request) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         loadingDelay = 1.seconds
     }
 )
@@ -272,9 +275,9 @@ val (userInfo, loading, _, request) = useRequest(
 
 ```kotlin
 val (userInfo, loading) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         pollingInterval = 3.seconds
         pollingWhenHidden = true
         pollingErrorRetryCount = 5
@@ -300,16 +303,16 @@ val (userInfo, loading) = useRequest(
 ```kotlin
 // 请求1
 val (userInfo, userLoading) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
     }
 )
 // 请求2
 val (repoInfo, repoLoading) = useRequest(
-    requestFn = { NetApi.repoInfo(it[0] as String, it[1] as String) },
+    requestFn = { NetApi.repoInfo(it.first, it.second) },
     optionsOf = {
-        defaultParams = arrayOf(
+        defaultParams = tuple(
             userInfo.value?.login,
             "ComposeHooks"
         )
@@ -327,9 +330,9 @@ val (repoInfo, repoLoading) = useRequest(
 ```kotlin
 val (state, setState) = useGetState(0)
 val (userInfo, loading, error) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         refreshDeps = arrayOf(state.value)
     }
 )
@@ -343,9 +346,9 @@ val (userInfo, loading, error) = useRequest(
 
 ```kotlin
 val (userInfo, loading, _, req) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         debounceOptionsOf = { wait = 3.seconds } // 使用该参数配置
     }
 )
@@ -357,9 +360,9 @@ val (userInfo, loading, _, req) = useRequest(
 
 ```kotlin
 val (userInfo, loading, _, request) = useRequest(
-    requestFn = { NetApi.userInfo(it[0] as String) },
+    requestFn = { NetApi.userInfo(it) },
     optionsOf = {
-        defaultParams = arrayOf("junerver")
+        defaultParams = "junerver"
         throttleOptionsOf = { wait = 3.seconds }
     }
 )
@@ -410,6 +413,7 @@ private fun SWR(useCache: Boolean = false) {
             mockRequestArticle()
         },
         optionsOf = {
+            defaultParams = None
             if (useCache) cacheKey = "test-swr-key"
         }
     )
@@ -437,6 +441,7 @@ private fun StaleTime(cacheKey: String) {
             mockRequestArticle()
         },
         optionsOf = {
+            defaultParams = None
             this.cacheKey = cacheKey
             staleTime = 5.seconds
         }
@@ -498,10 +503,10 @@ fun TestStaleTime() {
 ```kotlin
 val (mockInfo, stuLoading, err) = useRequest(
     requestFn = {
-        mockRequest(it[0] as String, it[1] as String)
+        mockRequest(it.first, it.second)
     },
     optionsOf = {
-        defaultParams = arrayOf("1", "2")
+        defaultParams = tuple("1", "2")
         retryCount = 5
         retryInterval = 2.seconds
         onError = { _, _ ->
