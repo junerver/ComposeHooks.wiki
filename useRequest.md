@@ -12,6 +12,7 @@ internal typealias NormalFunction<TData> = (TParams) -> TData
 internal typealias NormalFunction<TParams, TData> = (TParams) -> TData
 ```
 你必须对旧代码进行迁移，否则可能会无法通过编译。
+相关讨论板：[#40](https://github.com/junerver/ComposeHooks/discussions/40)
 
 ### 保守迁移
 ```kotlin
