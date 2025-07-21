@@ -7,6 +7,8 @@ Welcome to the ComposeHooks wiki!
 
 [Migrating from hooks to the KMP version hooks2](https://github.com/junerver/ComposeHooks/wiki/Migrating-from-hooks-to-the-KMP-version-hooks2)
 
-## 2. [State](https://github.com/junerver/ComposeHooks/wiki/State)
+## 2. [useRequest](https://github.com/junerver/ComposeHooks/wiki/useRequest)
 
-## 3. [useRequest](https://github.com/junerver/ComposeHooks/wiki/useRequest)
+## 3. [State](https://github.com/junerver/ComposeHooks/wiki/State)
+
+## 4. [State](https://github.com/junerver/ComposeHooks/wiki/Effect)
