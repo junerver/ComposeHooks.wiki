@@ -11,4 +11,4 @@ Welcome to the ComposeHooks wiki!
 
 ## 3. [State](https://github.com/junerver/ComposeHooks/wiki/State)
 
-## 4. [State](https://github.com/junerver/ComposeHooks/wiki/Effect)
+## 4. [Effect](https://github.com/junerver/ComposeHooks/wiki/Effect)
