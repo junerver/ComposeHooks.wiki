@@ -39,13 +39,15 @@ val (repoInfoState, loadingState, errorState, request) = useRequest<ArrayParams,
 ### *使用元组迁移
 
 ```kotlin
+import xyz.junerver.compose.hooks.invoke
+
 val (repoInfoState, loadingState, errorState, request) = useRequest(
-    requestFn = { it: Tuple2<String, String> ->
+    requestFn = { it: Tuple2<String, String> -> // 通过元组声明参数列表类型
         NetApi.repoInfo(it.first, it.second)
     },
     optionsOf = {
         manual = true
-        defaultParams = tuple("junerver", "ComposeHooks") // Automatically request
+        defaultParams = tuple("junerver", "ComposeHooks") // 使用 tuple 函数创建默认参数
     },
 )
 TButton(text = "request with default") {
@@ -55,7 +57,7 @@ TButton(text = "request with error params") {
     request("unknow", "unknow")
 }
 ```
-只需要将 `requestFn` 闭包的参数使用元素声明其类型，用 `tuple` 函数替换原来的 `arrayOf` 函数可以迁移到参数类型安全版本，依旧支持 `ReqFn` 不传递参数时使用默认参数。
+只需要将 `requestFn` 闭包的参数使用元组声明其类型，用 `tuple` 函数替换原来的 `arrayOf` 函数可以迁移到参数类型安全版本，依旧支持 `ReqFn` 不传递参数时使用默认参数。
 
 ### 无参数异步函数
 
@@ -75,6 +77,8 @@ TButton(text = "request with error params") {
 - loading delay
 - SWR(stale-while-revalidate)
 - 缓存
+
+
 
 ### 默认用法
 
@@ -150,14 +154,29 @@ val (data, loading, error, req) = useRequest(
 TButton(text = "manual request") { req() }
 ```
 
-> ~~你可以使用顶层函数 `optionsOf` 来方便的创建选项，这个函数支持多个hooks，在本项目中所有需要设置配置的场合都可以是用这个函数~~
->
-> `optionsOf` 函数已经废弃，请使用 `optionsOf` 参数传递闭包进行配置，你只需要简单的全局替换 `options = optionsOf {` 为 `optionsOf = {`
+
 
 `request`函数的签名为：`(TParams) -> Unit`，推荐使用 `TupleN`作为参数容器。这样，你可以手动导入`import xyz.junerver.compose.hooks.invoke`，就可以将它如同普通函数一样使用
 
+`invoke` 支持两种模式来触发请求：
 
+1. 不传递任何内容，此时将使用配置的默认参数发起请求
+2. 如同普通函数一样使用，传递对应位置的参数，会提供类型提示
 
+例如下面的代码：
+```kotlin
+import xyz.junerver.compose.hooks.invoke
+
+Text(text = "Manual:")
+TButton(text = "request with default") {
+    request()
+}
+TButton(text = "request with error params") {
+    request("unknow", "unknow")
+}
+```
+
+`request` 函数的类型为：`val request: ReqFn<Tuple2<String, String>>`
 ### 默认参数
 
 上面我们局的例子的异步请求是没有参数的，但实际场景大部分请求都需要传递参数，我们可以通过 `options.defaultParams` 来为异步请求设置默认参数：
