@@ -14,3 +14,5 @@ Welcome to the ComposeHooks wiki!
 ## 4. [Effect](https://github.com/junerver/ComposeHooks/wiki/Effect)
 
 ## 5. [Time](https://github.com/junerver/ComposeHooks/wiki/Time)
+
+## 6. [Utilities](https://github.com/junerver/ComposeHooks/wiki/Utilities)
