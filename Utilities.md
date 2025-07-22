@@ -157,26 +157,25 @@ Column {
 
 ## `useEvent`
 
-`useEvent` 提供了组件间通信的能力，类似于事件总线，允许父组件调用子组件的方法。包含 `useEventSubscribe` 和 `useEventPublish` 两个函数。
+`useEvent` 提供了组件间通信的能力，类似于事件总线，父组件可以通过发布事件从而调用子组件的函数。包含 `useEventSubscribe` 和 `useEventPublish` 两个函数。
 
 ```kotlin
 // 在父组件中发布事件
 val post = useEventPublish<String>()
+// 触发事件
+TButton(text = "发送事件") {
+    post("Hello from parent") // 发布事件，所有订阅者都会收到
+}
 
 // 在子组件中订阅事件
 @Composable
 fun ChildComponent() {
-    val onEvent = useEventSubscribe<String> { message ->
+    useEventSubscribe<String> { message ->
         // 处理接收到的事件
         println("Received: $message")
     }
     
     // 组件内容
-}
-
-// 触发事件
-TButton(text = "发送事件") {
-    post("Hello from parent") // 发布事件，所有订阅者都会收到
 }
 ```
 
