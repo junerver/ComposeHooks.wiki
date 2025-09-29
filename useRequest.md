@@ -63,6 +63,20 @@ TButton(text = "request with error params") {
 
 很多时候我们的 `requestFn` 是一个**无参数的异步挂起函数**，这种场景下如果使用**自动请求**，必须要显式配置 `defaultParams = None`
 
+也可以使用 `noneParams` 包装选项 lambda，例如：
+```kotlin
+    val (dataState, loadingState) = useRequest(
+        requestFn = {
+            mockRequestArticle()
+        },
+        optionsOf = noneParams {
+            this.cacheKey = cacheKey
+            staleTime = 5.seconds
+        },
+    )
+```
+
+
 ## 快速上手
 
 `useRequest` 是一个功能丰富的异步数据管理的 Hooks，Compose 项目中的网络请求场景使用 `useRequest` 就够了。
